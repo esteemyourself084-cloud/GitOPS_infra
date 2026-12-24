@@ -174,7 +174,7 @@ resource "aws_iam_openid_connect_provider" "eks" {
 
 # IAM Role for EBS CSI Driver
 resource "aws_iam_role" "ebs_csi_driver" {
-  name = "${var.cluster_name}-ebs-csi-driver-role"
+  name = "AmazonEKS_EBS_CSI_DriverRole"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -209,6 +209,7 @@ resource "aws_eks_addon" "ebs_csi_driver" {
   service_account_role_arn = aws_iam_role.ebs_csi_driver.arn
 
   depends_on = [
+    aws_eks_node_group.main,
     aws_iam_role_policy_attachment.ebs_csi_driver_policy
   ]
 }
