@@ -51,9 +51,3 @@ variable "desired_size" {
   type        = number
   default     = 1
 }
-
-variable "s3_bucket" {
-  description = "S3 bucket for Terraform state"
-  type        = string
-  default     = "terraforma-bucket.tf"
-}
