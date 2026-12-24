@@ -27,6 +27,10 @@ flowchart LR
     alb --> vpro
 ```
 
+The finished result, with Argo CD running the application on this cluster:
+
+![Argo CD showing the vprofile application as Healthy and Synced](https://raw.githubusercontent.com/esteemyourself084-cloud/GitOPS_helm/main/docs/images/argocd-healthy.png)
+
 ## What Terraform creates
 
 - A VPC (`10.0.0.0/16`) with two public subnets in two availability zones, an internet gateway and a route table
